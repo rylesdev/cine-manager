@@ -1,0 +1,19 @@
+<form (ngSubmit)="onSubmit()" #filmForm="ngForm">
+  <input type="number" name="identifiant" [(ngModel)]="film.identifiant" required/>
+
+  <input type="text" name="titre" [(ngModel)]="film.titre" required/>
+
+  <input type="text" name="image" [(ngModel)]="film.image" required/>
+
+  <input type="text" name="annee" [(ngModel)]="film.annee" required/>
+
+  <input type="number" name="note" [(ngModel)]="film.note" required min="0" max="10"/>
+
+  <input type="date" name="dateSorte" [(ngModel)]="film.date" required/>
+
+  <input type="checkbox" name="favoris" [(ngModel)]="film.favoris"/>
+
+  <button type="submit" [disabled]="!filmForm.valid">Envoyer</button>
+</form>
+
+

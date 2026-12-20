@@ -1,0 +1,17 @@
+h1 {
+  text-align: center;
+}
+
+input {
+  display: block;
+  margin: 20px auto;
+  width: 300px;
+  max-width: 100%;
+}
+
+.films {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
