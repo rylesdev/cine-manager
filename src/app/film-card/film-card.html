@@ -1,25 +1,18 @@
-<p>film-card works!</p>
+<article class="carte">
+  <img [src]="film.image" [alt]="film.titre">
+  <h2>{{film.titre | uppercase}}</h2>
+  <p>Année : {{film.annee}}</p>
+  <p [ngClass]="{
+    'note-rouge': film.note < 5,
+    'note-orange': film.note >= 5 && film.note <= 8,
+    'note-verte': film.note > 8
+  }">
+    Note : {{ film.note | appreciation }}
+    {{ film.note }} /10
+  </p>
+  <p>{{ film.date | date:'dd/MM/yyyy' }}</p>
 
-
-<img [src]="film.image" [alt]="film.titre">
-<h2>{{film.titre | uppercase}}</h2>
-<p>Année : {{film.annee}}</p>
-<p [style.color]="film.note < 5
-        ? 'red'
-        : film.note <= 8
-        ? 'orange'
-        : 'green'">
-
-  Note : {{ film.note | appreciation }}
-  {{ film.note }} /10
-</p>
-
-  <p> {{ film.date | date:'dd/MM/yyyy' }}</p>
-
-<button (click)="boutonFavoris(film.identifiant)">Favoris</button>
-
-
-<button (click)="supprimerFilm(film.identifiant)">Supprimer</button>
-
-
+  <button (click)="favorisFilm(film.identifiant)">Favoris</button>
+  <button (click)="supprimerFilm(film.identifiant)">Supprimer</button>
   <button (click)="incrementerNote(film.identifiant)" [disabled]="film.note >= 10">+1</button>
+</article>

@@ -1,15 +1,11 @@
-<p>liste works!</p>
-
-
 <p>
   Recherche dynamique par titre :
 
   <input type="text" [(ngModel)]="recherche"  placeholder="Filtrer un film"/>
 </p>
 
-
-<p>
+<section class="films">
   @for(film of filmFiltres(); track film.identifiant) {
-    <app-film-card [film]="film" (button)="setFavoris($event)" (supprimer)="supprimerFilm($event)" (incrementer)="incrementerNote($event)"></app-film-card>
+    <app-film-card [film]="film" (favoris)="favorisFilm($event)" (supprimer)="supprimerFilm($event)" (incrementer)="incrementerNote($event)"></app-film-card>
   }
-</p>
+</section>

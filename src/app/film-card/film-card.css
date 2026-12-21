@@ -22,3 +22,17 @@ h2 {
 p {
   font-size: 16px;
 }
+
+
+
+.note-rouge {
+  color:red;
+}
+
+.note-orange {
+  color:orange;
+}
+
+.note-verte {
+  color:green;
+}

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import {Film, FilmCard} from '../film-card/film-card';
 import {FormsModule} from '@angular/forms';
-import {FilmService} from '../film-service';
+import {FilmService} from '../film-service/film-service';
 import {filter, Subscription} from 'rxjs';
 
 @Component({
@@ -19,26 +19,30 @@ export class Liste {
     console.log("Constructor en cours");
   }
 
-  async ngOnInit() {
+  ngOnInit() {
     this.sub = this.filmService.getFilms().subscribe({
-      next: v => this.films = v
+      next: v => this.films = v,
+      complete: () => console.log("Terminé")
     });
 
     console.log("NgOnInit en cours");
   }
 
-  async ngOnDestroy() {
+  ngOnDestroy() {
     this.sub.unsubscribe();
 
     console.log("NgOnDestroy en cours");
   }
 
-  setFavoris(id: number): void {
-    this.filmService.setFavoris(id);
+  favorisFilm(id: number): void {
+    this.filmService.favorisFilm(id);
   }
 
   supprimerFilm(id: number): void {
     this.filmService.supprimerFilm(id);
+    this.filmService.getFilms().subscribe({
+      next: v => this.films = v
+    });
   }
 
   incrementerNote(id: number): void {

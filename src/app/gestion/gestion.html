@@ -1,19 +1,30 @@
-<form (ngSubmit)="onSubmit()" #filmForm="ngForm">
-  <input type="number" name="identifiant" [(ngModel)]="film.identifiant" required/>
-
-  <input type="text" name="titre" [(ngModel)]="film.titre" required/>
-
-  <input type="text" name="image" [(ngModel)]="film.image" required/>
-
-  <input type="text" name="annee" [(ngModel)]="film.annee" required/>
-
-  <input type="number" name="note" [(ngModel)]="film.note" required min="0" max="10"/>
-
-  <input type="date" name="dateSorte" [(ngModel)]="film.date" required/>
-
-  <input type="checkbox" name="favoris" [(ngModel)]="film.favoris"/>
-
-  <button type="submit" [disabled]="!filmForm.valid">Envoyer</button>
+<form (ngSubmit)="onSubmitTemplateDriven(templateForm)" #templateForm="ngForm">
+  <input type="number" name="identifiant" [(ngModel)]="filmTemplateDriven.identifiant" required>
+  <input type="text" name="titre" [(ngModel)]="filmTemplateDriven.titre" required>
+  <input type="text" name="image" [(ngModel)]="filmTemplateDriven.image" required>
+  <input type="number" name="annee" [(ngModel)]="filmTemplateDriven.annee" required>
+  <input type="number" name="note" [(ngModel)]="filmTemplateDriven.note" required min="0" max="10">
+  <input type="date" name="date" [(ngModel)]="filmTemplateDriven.date" required>
+  <input type="checkbox" name="favoris" [(ngModel)]="filmTemplateDriven.favoris">
+  <button type="submit" [disabled]="templateForm.invalid">Ajouter (template-driven)</button>
 </form>
 
 
+<form (ngSubmit)="onSubmitReactif()" [formGroup]="filmFormReactif" >
+  <input type="number" formControlName="identifiant">
+  <input type="text" formControlName="titre">
+
+  <p> Masquer Image </p>
+  <input type="checkbox" [checked]="masqueImage" (change)="changeVisibilite()">
+
+  @if(!masqueImage) {
+    <input type="text" formControlName="image">
+  }
+
+  <input type="number" formControlName="annee">
+  <input type="number" formControlName="note">
+  <input type="date" formControlName="date">
+  <input type="checkbox" formControlName="favoris">
+
+  <button type="submit" [disabled]="filmFormReactif.invalid">Envoyer</button>
+</form>
